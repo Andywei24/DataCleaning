@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datacleaning"
+version = "0.1.0"
+description = "YOLO26m football-ball detection failure dataset preparation pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ultralytics>=8.4.0",
+    "torch",
+    "pyyaml",
+    "pillow",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+datacleaning-detect-failures = "datacleaning.detect_failures:main"
+datacleaning-convert-soccernet = "datacleaning.convert_soccernet_gamestate:main"
+datacleaning-predict-person-ball = "datacleaning.predict_person_ball:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

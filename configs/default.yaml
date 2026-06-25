@@ -1,0 +1,14 @@
+model: yolo26m.pt
+conf: 0.25
+iou: 0.7
+imgsz: 640
+device: auto
+batch: 16
+class_name: sports ball
+class_id: 32
+expected_count: 1
+splits:
+  - train
+  - val
+  - test
+copy_failed_images: true
